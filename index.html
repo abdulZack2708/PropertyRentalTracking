@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PropTrack Pro | Rental Property & Tenant Management</title>
+  <title>PropTrack Pro | Rental Property, Agent & Tenant Management</title>
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,7 +54,7 @@
           <i data-lucide="building-2" class="w-7 h-7"></i>
         </div>
         <h1 class="text-2xl font-bold text-slate-900 tracking-tight">PropTrack Pro</h1>
-        <p class="text-xs text-slate-500 mt-1 font-medium">Rental Property Management & Owner Capex Portal</p>
+        <p class="text-xs text-slate-500 mt-1 font-medium">Rental Property, Agent Commission & Owner Portal</p>
       </div>
 
       <!-- Quick Demo Access Bar -->
@@ -117,7 +117,7 @@
             </div>
             <div>
               <h1 class="font-bold text-slate-900 text-sm leading-tight tracking-tight">PropTrack Pro</h1>
-              <span class="text-[11px] text-slate-400 font-medium">Rental Management</span>
+              <span class="text-[11px] text-slate-400 font-medium">Rental & Commission</span>
             </div>
           </div>
         </div>
@@ -140,6 +140,10 @@
             <i data-lucide="users" class="w-4 h-4"></i>
             <span>Tenants (Tied)</span>
           </button>
+          <button onclick="switchTab('agents')" id="nav-agents" class="nav-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all text-slate-600 hover:bg-slate-50">
+            <i data-lucide="briefcase" class="w-4 h-4 text-emerald-600"></i>
+            <span>Agents & Commission</span>
+          </button>
           <button onclick="switchTab('utilities')" id="nav-utilities" class="nav-btn w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all text-slate-600 hover:bg-slate-50">
             <i data-lucide="receipt" class="w-4 h-4"></i>
             <span>Utility Bills (Water & TNB)</span>
@@ -155,7 +159,7 @@
           </div>
           <div class="truncate flex-1">
             <p id="user-display-email" class="text-xs font-bold text-slate-900 truncate">admin@proptrack.com</p>
-            <p class="text-[10px] text-emerald-600 font-semibold">Active Agent Session</p>
+            <p class="text-[10px] text-emerald-600 font-semibold">Active Owner Session</p>
           </div>
         </div>
 
@@ -178,7 +182,7 @@
       <header class="bg-white border-b border-slate-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sticky top-0 z-20">
         <div>
           <h2 id="page-title" class="text-base font-bold text-slate-900 tracking-tight">Main Dashboard</h2>
-          <p id="page-desc" class="text-xs text-slate-500">Overview of rental returns, active tenancies, and utility payments.</p>
+          <p id="page-desc" class="text-xs text-slate-500">Overview of rental returns, agent commissions, deposit reserves, and net profit.</p>
         </div>
 
         <div class="flex items-center space-x-2.5 flex-wrap">
@@ -223,9 +227,9 @@
 
             <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs flex items-center justify-between">
               <div>
-                <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Est. Monthly Rental</p>
+                <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Est. Monthly Cashflow</p>
                 <h3 id="stat-monthly-rent" class="text-2xl font-bold text-slate-900 mt-1">RM 0</h3>
-                <span class="text-xs text-slate-400 mt-1 inline-block">From currently occupied units</span>
+                <span id="stat-monthly-sub" class="text-xs text-slate-400 mt-1 inline-block">Gross Rent - Loan</span>
               </div>
               <div class="w-11 h-11 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center">
                 <i data-lucide="banknote" class="w-5 h-5"></i>
@@ -234,23 +238,23 @@
 
             <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs flex items-center justify-between">
               <div>
-                <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Unpaid Utility Bills</p>
-                <h3 id="stat-unpaid-bills" class="text-2xl font-bold text-amber-600 mt-1">RM 0</h3>
-                <span id="stat-unpaid-count" class="text-xs font-medium text-amber-500 mt-1 inline-block">0 unpaid bills</span>
+                <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Agent Commission Paid</p>
+                <h3 id="stat-agent-comm" class="text-2xl font-bold text-indigo-600 mt-1">RM 0</h3>
+                <span id="stat-deposit-shortfall" class="text-xs font-medium text-amber-600 mt-1 inline-block">Reserve shortfall: RM 0</span>
               </div>
-              <div class="w-11 h-11 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center">
-                <i data-lucide="alert-circle" class="w-5 h-5"></i>
+              <div class="w-11 h-11 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center">
+                <i data-lucide="briefcase" class="w-5 h-5"></i>
               </div>
             </div>
 
             <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs flex items-center justify-between">
               <div>
-                <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Total Prep Capex</p>
-                <h3 id="stat-prep-expenses" class="text-2xl font-bold text-slate-900 mt-1">RM 0</h3>
-                <span class="text-xs text-slate-400 mt-1 inline-block">Unit readiness investments</span>
+                <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Est. Annual Net Profit</p>
+                <h3 id="stat-net-profit" class="text-2xl font-bold text-emerald-600 mt-1">RM 0</h3>
+                <span class="text-xs text-slate-400 mt-1 inline-block">After loan, agent & owner costs</span>
               </div>
               <div class="w-11 h-11 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center">
-                <i data-lucide="wrench" class="w-5 h-5"></i>
+                <i data-lucide="trending-up" class="w-5 h-5"></i>
               </div>
             </div>
           </div>
@@ -259,8 +263,8 @@
           <div class="bg-white p-6 rounded-2xl border border-slate-200/90 shadow-2xs space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
               <div>
-                <h3 class="font-bold text-slate-900 text-sm">Property Status & Live Quick View</h3>
-                <p class="text-xs text-slate-500">Click "View Full Profile" on any property unit to inspect tied tenant, utilities, and Capex.</p>
+                <h3 class="font-bold text-slate-900 text-sm">Property Status & Tied Agent/Tenant Quick View</h3>
+                <p class="text-xs text-slate-500">Click "View Full Profile" on any unit to inspect tied tenant, agent commission, deposit reserve & net profit.</p>
               </div>
               <button onclick="openModal('modal-add-property')" class="px-3.5 py-2 bg-slate-900 text-white rounded-xl text-xs font-semibold hover:bg-slate-800 transition flex items-center space-x-1.5 shrink-0">
                 <i data-lucide="plus" class="w-3.5 h-3.5"></i>
@@ -306,7 +310,7 @@
             </div>
           </div>
 
-          <!-- Capex Breakdown Table with Formula (Units x Rate = Total) -->
+          <!-- Capex Breakdown Table -->
           <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
             <div class="p-5 border-b border-slate-100 flex items-center justify-between">
               <div>
@@ -340,7 +344,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h3 class="font-bold text-slate-900 text-base">Rental Properties Directory</h3>
-              <p class="text-xs text-slate-500">Click "View Full Profile" on any card to view tied tenant, utility bills, and preparation expenses.</p>
+              <p class="text-xs text-slate-500">Click "View Full Profile" on any card to inspect tied tenant, agent commission, loan & profit breakdown.</p>
             </div>
             <button onclick="openModal('modal-add-property')" class="px-4 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-semibold hover:bg-slate-800 transition flex items-center space-x-1.5 shrink-0">
               <i data-lucide="plus" class="w-4 h-4"></i>
@@ -353,12 +357,12 @@
           </div>
         </section>
 
-        <!-- ================= TAB 4: TENANTS (TIED TO PROPERTY) ================= -->
+        <!-- ================= TAB 4: TENANTS (TIED TO PROPERTY & AGENT) ================= -->
         <section id="view-tenants" class="tab-view hidden space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 class="font-bold text-slate-900 text-base">Tenant Records (Tied Directly to Properties)</h3>
-              <p class="text-xs text-slate-500">Every active tenant is strictly linked to their respective property unit.</p>
+              <h3 class="font-bold text-slate-900 text-base">Tenant Records (Tied to Property & Agent Commission)</h3>
+              <p class="text-xs text-slate-500">Tracks 2 + 1 + 0.5 initial payment, agent commission deduction, deposit reserve shortfall & annual net profit.</p>
             </div>
             <button onclick="openModal('modal-add-tenant')" class="px-4 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-semibold hover:bg-slate-800 transition flex items-center space-x-1.5 shrink-0">
               <i data-lucide="user-plus" class="w-4 h-4"></i>
@@ -372,11 +376,11 @@
                 <thead class="bg-slate-50 text-slate-500 uppercase tracking-wider font-semibold border-b border-slate-100">
                   <tr>
                     <th class="px-5 py-3.5">Tenant & Contact</th>
-                    <th class="px-5 py-3.5">Tied Property Unit</th>
-                    <th class="px-5 py-3.5">Monthly Rent</th>
-                    <th class="px-5 py-3.5">Deposit Held</th>
-                    <th class="px-5 py-3.5">Lease Agreement</th>
-                    <th class="px-5 py-3.5 text-center">Status</th>
+                    <th class="px-5 py-3.5">Tied Property & Agent</th>
+                    <th class="px-5 py-3.5">Initial Cash & Agent Comm.</th>
+                    <th class="px-5 py-3.5">Refundable Deposit & Reserve</th>
+                    <th class="px-5 py-3.5">Annual Net Profit</th>
+                    <th class="px-5 py-3.5 text-center">Lease Type</th>
                     <th class="px-5 py-3.5 text-center">Actions</th>
                   </tr>
                 </thead>
@@ -388,7 +392,66 @@
           </div>
         </section>
 
-        <!-- ================= TAB 5: UTILITY BILLS ================= -->
+        <!-- ================= TAB 5: AGENTS & COMMISSION SETUP ================= -->
+        <section id="view-agents" class="tab-view hidden space-y-6">
+          <div class="bg-gradient-to-r from-emerald-950 to-slate-900 text-white p-6 rounded-2xl shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="text-[11px] font-bold tracking-wider uppercase text-emerald-400">Agent Commission Ledger</span>
+              <h3 class="text-lg font-bold mt-1">Real Estate Agents & Tied Tenancy Commissions</h3>
+              <p class="text-slate-300 text-xs mt-1">Manage property agents, default commission fees, and monitor deductions taken from initial tenant deposits.</p>
+            </div>
+            <button onclick="openModal('modal-add-agent')" class="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold rounded-xl text-xs transition flex items-center justify-center space-x-2 shadow-sm shrink-0">
+              <i data-lucide="user-plus" class="w-4 h-4"></i>
+              <span>Register New Agent</span>
+            </button>
+          </div>
+
+          <!-- Agent KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs">
+              <p class="text-[11px] font-semibold text-slate-400 uppercase">Registered Agents</p>
+              <h4 id="agent-total-count" class="text-2xl font-bold text-slate-900 mt-1">0</h4>
+              <p class="text-xs text-slate-400 mt-1">Active partner agents</p>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs">
+              <p class="text-[11px] font-semibold text-slate-400 uppercase">Total Commission Deducted</p>
+              <h4 id="agent-total-comm" class="text-2xl font-bold text-indigo-600 mt-1">RM 0</h4>
+              <p class="text-xs text-slate-400 mt-1">Taken from first tenant payments</p>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-2xs">
+              <p class="text-[11px] font-semibold text-slate-400 uppercase">Total Deposit Shortfall Alert</p>
+              <h4 id="agent-total-shortfall" class="text-2xl font-bold text-amber-600 mt-1">RM 0</h4>
+              <p class="text-xs text-slate-400 mt-1">Must be set aside from monthly rent</p>
+            </div>
+          </div>
+
+          <!-- Agents Table -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden">
+            <div class="p-5 border-b border-slate-100">
+              <h4 class="font-bold text-slate-900 text-xs uppercase tracking-wider">Registered Agents & Tied Tenants</h4>
+              <p class="text-xs text-slate-500 mt-0.5">Each agent is directly linked to the tenants they closed and the commission deducted.</p>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 text-slate-500 uppercase tracking-wider font-semibold border-b border-slate-100">
+                  <tr>
+                    <th class="px-5 py-3.5">Agent Name & REN</th>
+                    <th class="px-5 py-3.5">Agency & Contact</th>
+                    <th class="px-5 py-3.5">Default Commission</th>
+                    <th class="px-5 py-3.5">Tied Tenants & Units</th>
+                    <th class="px-5 py-3.5 text-right">Total Commission Paid</th>
+                    <th class="px-5 py-3.5 text-center">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="agents-table-body" class="divide-y divide-slate-100">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= TAB 6: UTILITY BILLS ================= -->
         <section id="view-utilities" class="tab-view hidden space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
@@ -450,30 +513,36 @@
 
       <div class="p-6 space-y-6">
         
-        <!-- Section 1: Overview Specs -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200/70">
+        <!-- Section 1: Overview Specs & Financial Baseline -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200/70">
           <div>
-            <span class="text-xs text-slate-400 font-medium">Full Address</span>
+            <span class="text-xs text-slate-400 font-medium">Address & Category</span>
             <p id="prop-detail-address" class="text-xs font-semibold text-slate-800 mt-1 leading-relaxed">-</p>
+            <p id="prop-detail-type" class="text-[11px] text-slate-500 mt-0.5">-</p>
           </div>
           <div>
-            <span class="text-xs text-slate-400 font-medium">Property Category</span>
-            <p id="prop-detail-type" class="text-xs font-semibold text-slate-800 mt-1">-</p>
+            <span class="text-xs text-slate-400 font-medium">Monthly Rental</span>
+            <p id="prop-detail-rent" class="text-sm font-bold text-emerald-700 mt-1">RM 0 / mo</p>
           </div>
           <div>
-            <span class="text-xs text-slate-400 font-medium">Target Rental Rate</span>
-            <p id="prop-detail-rent" class="text-xs font-semibold text-slate-800 mt-1">RM 0 / month</p>
+            <span class="text-xs text-slate-400 font-medium">Monthly Bank Loan</span>
+            <p id="prop-detail-loan" class="text-sm font-bold text-slate-800 mt-1">RM 0 / mo</p>
+          </div>
+          <div>
+            <span class="text-xs text-slate-400 font-medium">Owner Annual Costs</span>
+            <p id="prop-detail-ownercost" class="text-sm font-bold text-slate-800 mt-1">RM 0 / yr</p>
+            <span class="text-[10px] text-slate-400">Maint., cukai pintu & ins.</span>
           </div>
         </div>
 
-        <!-- Section 2: Tied Tenant Profile -->
-        <div class="border border-slate-200/80 rounded-2xl p-5 bg-white space-y-3">
+        <!-- Section 2: Tied Tenant, Agent Commission & Financial Reconciliation -->
+        <div class="border border-slate-200/80 rounded-2xl p-5 bg-white space-y-4">
           <div class="flex items-center justify-between">
             <div class="flex items-center space-x-2">
               <i data-lucide="user-check" class="w-4 h-4 text-emerald-600"></i>
-              <h4 class="font-bold text-slate-900 text-xs uppercase tracking-wide">Tied Current Tenant</h4>
+              <h4 class="font-bold text-slate-900 text-xs uppercase tracking-wide">Tied Tenant, Agent Commission & Profit Reconciliation</h4>
             </div>
-            <div id="prop-detail-tenant-action"></div>
+            <div id="prop-detail-tenant-action" class="flex items-center space-x-2"></div>
           </div>
           <div id="prop-detail-tenant-content">
             <!-- Dynamically populated or 'No Tenant' alert -->
@@ -562,8 +631,18 @@
             </select>
           </div>
           <div>
-            <label class="block font-medium text-slate-700 mb-1">Target Monthly Rent (RM)</label>
-            <input type="number" id="prop-rent" required placeholder="1800" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-slate-800">
+            <label class="block font-medium text-slate-700 mb-1">Monthly Rental (RM)</label>
+            <input type="number" id="prop-rent" required placeholder="3000" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-slate-800">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Monthly Bank Loan (RM)</label>
+            <input type="number" id="prop-loan" required placeholder="2200" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-slate-800">
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Annual Owner Costs (RM)</label>
+            <input type="number" id="prop-ownercost" value="1200" required placeholder="1200" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-slate-800">
           </div>
         </div>
         <div>
@@ -578,21 +657,70 @@
     </div>
   </div>
 
-  <!-- ================= MODAL: ADD / TIED TENANT ================= -->
-  <div id="modal-add-tenant" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+  <!-- ================= MODAL: ADD AGENT ================= -->
+  <div id="modal-add-agent" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl">
       <div class="flex justify-between items-center mb-4">
-        <h3 class="font-bold text-sm text-slate-900">Register & Tie Tenant to Property</h3>
+        <h3 class="font-bold text-sm text-slate-900">Register Real Estate Agent</h3>
+        <button onclick="closeModal('modal-add-agent')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="form-add-agent" onsubmit="handleCreateAgent(event)" class="space-y-4 text-xs">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Agent Full Name</label>
+            <input type="text" id="agent-name" required placeholder="e.g. Hafizul Hakim" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-slate-800">
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">REN Number</label>
+            <input type="text" id="agent-ren" placeholder="REN 45821" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-slate-800">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Real Estate Agency</label>
+            <input type="text" id="agent-agency" required placeholder="PropNex / IQI Realty" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-slate-800">
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Phone Number</label>
+            <input type="text" id="agent-phone" required placeholder="019-8877665" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-slate-800">
+          </div>
+        </div>
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">Default Commission Fee (RM)</label>
+          <input type="number" step="0.01" id="agent-default-comm" required placeholder="4050" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-slate-800">
+        </div>
+        <div class="flex justify-end space-x-2 pt-2">
+          <button type="button" onclick="closeModal('modal-add-agent')" class="px-4 py-2 border rounded-xl hover:bg-slate-50 font-medium">Cancel</button>
+          <button type="submit" class="px-5 py-2 bg-slate-900 text-white rounded-xl font-semibold hover:bg-slate-800">Save Agent</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: ADD / TIED TENANT WITH AGENT COMMISSION ================= -->
+  <div id="modal-add-tenant" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto custom-scrollbar p-6 shadow-2xl">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="font-bold text-sm text-slate-900">Register & Tie Tenant + Agent Commission Setup</h3>
         <button onclick="closeModal('modal-add-tenant')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form id="form-add-tenant" onsubmit="handleCreateTenant(event)" class="space-y-4 text-xs">
-        <div>
-          <label class="block font-medium text-slate-700 mb-1">Select Property (Tied Unit)</label>
-          <select id="tenant-prop-select" required class="w-full border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-slate-800">
-            <!-- Populated via JS -->
-          </select>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Select Property (Tied Unit)</label>
+            <select id="tenant-prop-select" onchange="updateTenantFormPreview()" required class="w-full border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-slate-800">
+              <!-- Populated via JS -->
+            </select>
+          </div>
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Tied Real Estate Agent</label>
+            <select id="tenant-agent-select" onchange="onAgentSelectChange()" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-slate-800">
+              <!-- Populated via JS -->
+            </select>
+          </div>
         </div>
-        <div class="grid grid-cols-2 gap-3">
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div>
             <label class="block font-medium text-slate-700 mb-1">Full Tenant Name</label>
             <input type="text" id="tenant-name" required placeholder="Ahmad Firdaus" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-slate-800">
@@ -601,18 +729,61 @@
             <label class="block font-medium text-slate-700 mb-1">Phone Number (WhatsApp)</label>
             <input type="text" id="tenant-phone" required placeholder="012-3456789" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-slate-800">
           </div>
-        </div>
-        <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-medium text-slate-700 mb-1">Identity Card (IC) / Passport</label>
             <input type="text" id="tenant-ic" placeholder="920101-10-5432" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-slate-800">
           </div>
-          <div>
-            <label class="block font-medium text-slate-700 mb-1">Security Deposit Paid (RM)</label>
-            <input type="number" id="tenant-deposit" required placeholder="3600" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-slate-800">
+        </div>
+
+        <!-- Deposit & Agent Commission Setup Box -->
+        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-slate-900 uppercase tracking-wider text-[11px]">Deposit (2 + 1 + 0.5) & Agent Commission Setup</span>
+            <label class="inline-flex items-center space-x-1.5 cursor-pointer">
+              <input type="checkbox" id="tenant-is-renewal" onchange="updateTenantFormPreview()" class="rounded text-emerald-600">
+              <span class="font-semibold text-emerald-700">Renewal Contract (Year 2+ / RM0 Comm.)</span>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block font-medium text-slate-700 mb-1">Advance Rent (Months)</label>
+              <input type="number" step="0.5" id="tenant-adv-months" value="1" oninput="updateTenantFormPreview()" required class="w-full border border-slate-200 bg-white rounded-xl px-3 py-2 outline-none">
+            </div>
+            <div>
+              <label class="block font-medium text-slate-700 mb-1">Security Deposit (Months)</label>
+              <input type="number" step="0.5" id="tenant-sec-months" value="2" oninput="updateTenantFormPreview()" required class="w-full border border-slate-200 bg-white rounded-xl px-3 py-2 outline-none">
+            </div>
+            <div>
+              <label class="block font-medium text-slate-700 mb-1">Utility Deposit (Months)</label>
+              <input type="number" step="0.5" id="tenant-util-months" value="0.5" oninput="updateTenantFormPreview()" required class="w-full border border-slate-200 bg-white rounded-xl px-3 py-2 outline-none">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-end">
+            <div>
+              <label class="block font-medium text-slate-700 mb-1">Agent Commission Amount (RM)</label>
+              <input type="number" step="0.01" id="tenant-agent-comm" value="4050" oninput="updateTenantFormPreview()" required class="w-full border border-slate-200 bg-white rounded-xl px-3 py-2 outline-none">
+            </div>
+            <div class="pb-2">
+              <label class="inline-flex items-center space-x-2 cursor-pointer">
+                <input type="checkbox" id="tenant-deduct-first" checked onchange="updateTenantFormPreview()" class="rounded text-slate-900">
+                <span class="font-medium text-slate-700">Deduct commission from first tenant deposit/payment</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Live Calculation Preview -->
+          <div id="tenant-calc-preview" class="p-3 bg-white rounded-xl border border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+            <!-- Populated dynamically via JS -->
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-3">
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block font-medium text-slate-700 mb-1">Lease Term (Months)</label>
+            <input type="number" id="tenant-months" value="12" oninput="updateTenantFormPreview()" required class="w-full border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-slate-800">
+          </div>
           <div>
             <label class="block font-medium text-slate-700 mb-1">Lease Start Date</label>
             <input type="date" id="tenant-start" required class="w-full border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-slate-800">
@@ -622,6 +793,7 @@
             <input type="date" id="tenant-end" required class="w-full border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-slate-800">
           </div>
         </div>
+
         <div class="flex justify-end space-x-2 pt-2">
           <button type="button" onclick="closeModal('modal-add-tenant')" class="px-4 py-2 border rounded-xl hover:bg-slate-50 font-medium">Cancel</button>
           <button type="submit" class="px-5 py-2 bg-slate-900 text-white rounded-xl font-semibold hover:bg-slate-800">Tie & Save Tenant</button>
@@ -750,18 +922,38 @@
 
   <!-- ================= JAVASCRIPT APPLICATION CORE ================= -->
   <script>
-    const STORAGE_KEY = 'proptrack_db_en_v1';
+    const STORAGE_KEY = 'proptrack_db_en_v2_agents';
     const AUTH_KEY = 'proptrack_auth_session';
 
-    // Realistic Malaysian Real Estate Initial Dataset
+    // Initial Dataset with Tied Agents, Properties, Tenants (2 + 1 + 0.5 Deposit & Commission Setup)
     const defaultDatabase = {
+      agents: [
+        {
+          id: 'agt-1',
+          name: 'Hafizul Hakim',
+          ren: 'REN 45821',
+          agency: 'PropNex Realty Malaysia',
+          phone: '019-8877665',
+          defaultCommission: 4050
+        },
+        {
+          id: 'agt-2',
+          name: 'Nurul Izzati',
+          ren: 'REN 51209',
+          agency: 'IQI Realty Sdn Bhd',
+          phone: '013-4455667',
+          defaultCommission: 1600
+        }
+      ],
       properties: [
         {
           id: 'prop-1',
           name: 'Residensi Vista Bangi (B-14-02)',
           type: 'Condominium / Serviced Apt',
           address: 'Jalan Reko, Bandar Baru Bangi, 43650 Selangor',
-          monthlyRent: 1600,
+          monthlyRent: 3000,
+          monthlyLoan: 2200,
+          ownerAnnualCosts: 1200,
           status: 'Occupied'
         },
         {
@@ -769,7 +961,9 @@
           name: 'Taman Pelangi Semenyih (No. 45)',
           type: 'Terraced House',
           address: 'No 45, Jalan TPS 3/2, Taman Pelangi Semenyih, 43500 Selangor',
-          monthlyRent: 1300,
+          monthlyRent: 1600,
+          monthlyLoan: 1100,
+          ownerAnnualCosts: 900,
           status: 'Occupied'
         },
         {
@@ -777,7 +971,9 @@
           name: 'Hyve SoHo Suites Cyberjaya (A-08-11)',
           type: 'Studio / SoHo',
           address: 'Jalan Impact, Cyber 6, 63000 Cyberjaya, Selangor',
-          monthlyRent: 1100,
+          monthlyRent: 1300,
+          monthlyLoan: 950,
+          ownerAnnualCosts: 1800,
           status: 'Vacant'
         }
       ],
@@ -785,10 +981,17 @@
         {
           id: 'ten-1',
           propertyId: 'prop-1',
+          agentId: 'agt-1',
           name: 'Muhammad Faris Bin Yusof',
           phone: '018-2948191',
           ic: '930812-10-5541',
-          deposit: 3200,
+          leaseMonths: 12,
+          isRenewal: false,
+          advanceMonths: 1,
+          securityMonths: 2,
+          utilityMonths: 0.5,
+          agentCommission: 4050,
+          deductFromFirstPayment: true,
           startDate: '2026-01-01',
           endDate: '2026-12-31',
           status: 'Active'
@@ -796,12 +999,19 @@
         {
           id: 'ten-2',
           propertyId: 'prop-2',
+          agentId: 'agt-2',
           name: 'Siti Nur Aisyah',
           phone: '012-7654321',
           ic: '960415-08-6212',
-          deposit: 2600,
-          startDate: '2025-06-01',
-          endDate: '2026-05-31',
+          leaseMonths: 12,
+          isRenewal: false,
+          advanceMonths: 1,
+          securityMonths: 2,
+          utilityMonths: 0.5,
+          agentCommission: 1600,
+          deductFromFirstPayment: true,
+          startDate: '2026-02-01',
+          endDate: '2027-01-31',
           status: 'Active'
         }
       ],
@@ -832,15 +1042,6 @@
           water: 35.00,
           electricity: 165.50,
           status: 'Unpaid'
-        },
-        {
-          id: 'util-4',
-          propertyId: 'prop-3',
-          month: 'Oct',
-          year: 2026,
-          water: 6.00,
-          electricity: 18.00,
-          status: 'Unpaid'
         }
       ],
       preparationExpenses: [
@@ -870,29 +1071,12 @@
           units: 3,
           costPerUnit: 120,
           year: 2026
-        },
-        {
-          id: 'prep-4',
-          propertyId: 'prop-3',
-          item: 'Deep Cleaning, Carpet Steam & Sofa Sanitization',
-          category: 'Deep Cleaning & Sanitation',
-          units: 1,
-          costPerUnit: 280,
-          year: 2026
-        },
-        {
-          id: 'prep-5',
-          propertyId: 'prop-3',
-          item: 'High-Efficiency LED Lighting & Ceiling Fans',
-          category: 'Plumbing & Electrical',
-          units: 4,
-          costPerUnit: 85,
-          year: 2026
         }
       ]
     };
 
     let db = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultDatabase;
+    if (!db.agents) db.agents = defaultDatabase.agents;
     let currentTab = 'dashboard';
 
     function saveDB() {
@@ -903,6 +1087,60 @@
       db = JSON.parse(JSON.stringify(defaultDatabase));
       saveDB();
       initApp();
+    }
+
+    // ================= TIED FINANCIAL CALCULATION ENGINE =================
+    function calculateLeaseFinancials(tenant, prop) {
+      const rent = prop ? (prop.monthlyRent || 0) : 0;
+      const loan = prop ? (prop.monthlyLoan || 0) : 0;
+      const ownerAnnualCosts = prop ? (prop.ownerAnnualCosts || 0) : 0;
+      const months = tenant.leaseMonths || 12;
+
+      const advMonths = tenant.advanceMonths !== undefined ? tenant.advanceMonths : 1;
+      const secMonths = tenant.securityMonths !== undefined ? tenant.securityMonths : 2;
+      const utilMonths = tenant.utilityMonths !== undefined ? tenant.utilityMonths : 0.5;
+
+      const advanceRent = rent * advMonths;
+      const securityDeposit = rent * secMonths;
+      const utilityDeposit = rent * utilMonths;
+      const totalRefundableDeposit = securityDeposit + utilityDeposit;
+      const totalInitialCashIn = advanceRent + totalRefundableDeposit;
+
+      const commissionPaid = tenant.isRenewal ? 0 : (tenant.agentCommission || 0);
+      const deductFirst = tenant.deductFromFirstPayment !== false;
+
+      // Cash received by landlord on Day 1 after agent deducts commission
+      const netInitialHandover = deductFirst ? (totalInitialCashIn - commissionPaid) : totalInitialCashIn;
+      
+      // Physical deposit cash left after setting aside Month 1 advance rent
+      const physicalDepositHeld = netInitialHandover - advanceRent;
+      
+      // Shortfall that landlord must ring-fence from monthly rent to refund full deposit at end of lease
+      const depositReserveShortfall = Math.max(0, totalRefundableDeposit - physicalDepositHeld);
+
+      // Annual profit calculation
+      const grossAnnualCashFlow = (rent - loan) * months;
+      const netProfitBeforeOwnerCosts = grossAnnualCashFlow - commissionPaid;
+      const finalNetProfit = netProfitBeforeOwnerCosts - ownerAnnualCosts;
+
+      return {
+        rent,
+        loan,
+        ownerAnnualCosts,
+        months,
+        advanceRent,
+        securityDeposit,
+        utilityDeposit,
+        totalRefundableDeposit,
+        totalInitialCashIn,
+        commissionPaid,
+        deductFirst,
+        netInitialHandover,
+        depositReserveShortfall,
+        grossAnnualCashFlow,
+        netProfitBeforeOwnerCosts,
+        finalNetProfit
+      };
     }
 
     // ================= AUTHENTICATION LOGIC =================
@@ -935,7 +1173,6 @@
       const pass = document.getElementById('login-password').value.trim();
       const errorEl = document.getElementById('login-error');
 
-      // Verify sample credentials or any valid email
       if (email && pass.length >= 4) {
         localStorage.setItem(AUTH_KEY, email);
         errorEl.classList.add('hidden');
@@ -969,10 +1206,11 @@
       }
 
       const titles = {
-        'dashboard': ['Main Dashboard', 'Overview of rental returns, active tenancies, and utility payments.'],
+        'dashboard': ['Main Dashboard', 'Overview of rental returns, agent commissions, deposit reserves, and net profit.'],
         'owner-prep': ['Owner Prep Expenses (Capex)', 'Analyze upfront preparation costs to get units tenant-ready.'],
-        'properties': ['Properties Directory', 'Click on any unit to open full profile, tied tenant, and billing history.'],
-        'tenants': ['Tenant Management', 'Tenants tied directly to their rented properties.'],
+        'properties': ['Properties Directory', 'Click on any unit to open full profile, tied tenant, agent commission & profit breakdown.'],
+        'tenants': ['Tenant & Commission Management', 'Tenants tied directly to their rented properties and closing agents.'],
+        'agents': ['Agents & Commission Setup', 'Manage real estate agents and track commissions deducted from initial tenant deposits.'],
         'utilities': ['Utility Bills Tracker', 'Monitor monthly Water and TNB electricity payment statuses per unit.']
       };
 
@@ -986,6 +1224,10 @@
 
     function openModal(id) {
       document.getElementById(id).classList.remove('hidden');
+      if (id === 'modal-add-tenant') {
+        populateDropdowns();
+        onAgentSelectChange();
+      }
     }
 
     function closeModal(id) {
@@ -1000,6 +1242,10 @@
       return db.tenants.find(t => t.propertyId === propId);
     }
 
+    function getAgentById(id) {
+      return db.agents.find(a => a.id === id);
+    }
+
     function calcPrepTotal() {
       const q = parseFloat(document.getElementById('prep-qty').value) || 0;
       const r = parseFloat(document.getElementById('prep-rate').value) || 0;
@@ -1007,9 +1253,10 @@
       document.getElementById('prep-calc-display').innerText = `RM ${total.toLocaleString('en-MY', {minimumFractionDigits: 2})}`;
     }
 
-    function populatePropertyDropdowns() {
+    function populateDropdowns() {
       const filterSelect = document.getElementById('filter-property');
       const tenantSelect = document.getElementById('tenant-prop-select');
+      const tenantAgentSelect = document.getElementById('tenant-agent-select');
       const billSelect = document.getElementById('bill-prop-select');
       const prepSelect = document.getElementById('prep-prop-select');
 
@@ -1020,7 +1267,7 @@
 
       db.properties.forEach(p => {
         filterHtml += `<option value="${p.id}">${p.name}</option>`;
-        selectHtml += `<option value="${p.id}">${p.name} (${p.status})</option>`;
+        selectHtml += `<option value="${p.id}">${p.name} (Rent: RM${p.monthlyRent} | ${p.status})</option>`;
       });
 
       filterSelect.innerHTML = filterHtml;
@@ -1029,6 +1276,68 @@
       if (tenantSelect) tenantSelect.innerHTML = selectHtml;
       if (billSelect) billSelect.innerHTML = selectHtml;
       if (prepSelect) prepSelect.innerHTML = selectHtml;
+
+      if (tenantAgentSelect) {
+        let agentHtml = '<option value="">-- Direct Owner (No Agent / RM0) --</option>';
+        db.agents.forEach(a => {
+          agentHtml += `<option value="${a.id}">${a.name} (${a.agency} - Default: RM${a.defaultCommission})</option>`;
+        });
+        tenantAgentSelect.innerHTML = agentHtml;
+      }
+    }
+
+    function onAgentSelectChange() {
+      const agentId = document.getElementById('tenant-agent-select').value;
+      const commInput = document.getElementById('tenant-agent-comm');
+      if (!agentId) {
+        commInput.value = 0;
+      } else {
+        const agent = getAgentById(agentId);
+        if (agent) commInput.value = agent.defaultCommission;
+      }
+      updateTenantFormPreview();
+    }
+
+    function updateTenantFormPreview() {
+      const propId = document.getElementById('tenant-prop-select').value;
+      const prop = getPropertyById(propId);
+      const previewEl = document.getElementById('tenant-calc-preview');
+      if (!prop || !previewEl) return;
+
+      const mockTenant = {
+        leaseMonths: parseInt(document.getElementById('tenant-months').value) || 12,
+        isRenewal: document.getElementById('tenant-is-renewal').checked,
+        advanceMonths: parseFloat(document.getElementById('tenant-adv-months').value) || 0,
+        securityMonths: parseFloat(document.getElementById('tenant-sec-months').value) || 0,
+        utilityMonths: parseFloat(document.getElementById('tenant-util-months').value) || 0,
+        agentCommission: parseFloat(document.getElementById('tenant-agent-comm').value) || 0,
+        deductFromFirstPayment: document.getElementById('tenant-deduct-first').checked
+      };
+
+      const fin = calculateLeaseFinancials(mockTenant, prop);
+
+      previewEl.innerHTML = `
+        <div>
+          <span class="text-slate-400 block">Initial Cash In (Day 1)</span>
+          <span class="font-bold text-slate-900">RM ${fin.totalInitialCashIn.toLocaleString()}</span>
+        </div>
+        <div>
+          <span class="text-slate-400 block">Net Handover (-Comm)</span>
+          <span class="font-bold text-indigo-700">RM ${fin.netInitialHandover.toLocaleString()}</span>
+        </div>
+        <div>
+          <span class="text-slate-400 block">Deposit Reserve Needed</span>
+          <span class="font-bold ${fin.depositReserveShortfall > 0 ? 'text-amber-600' : 'text-emerald-600'}">
+            RM ${fin.depositReserveShortfall.toLocaleString()}
+          </span>
+        </div>
+        <div>
+          <span class="text-slate-400 block">Est. Annual Net Profit</span>
+          <span class="font-bold ${fin.finalNetProfit >= 0 ? 'text-emerald-700' : 'text-rose-600'}">
+            RM ${fin.finalNetProfit.toLocaleString()}
+          </span>
+        </div>
+      `;
     }
 
     // ================= RENDER LOGIC =================
@@ -1050,7 +1359,7 @@
         return matchProp && matchYear;
       });
 
-      updateKPI(filteredProps, filteredUtilities, filteredPreps);
+      updateKPI(filteredProps);
 
       if (currentTab === 'dashboard') {
         renderDashboardView(filteredProps, filteredUtilities);
@@ -1060,6 +1369,8 @@
         renderPropertiesView(filteredProps);
       } else if (currentTab === 'tenants') {
         renderTenantsView(filteredProps);
+      } else if (currentTab === 'agents') {
+        renderAgentsView();
       } else if (currentTab === 'utilities') {
         renderUtilitiesView(filteredUtilities);
       }
@@ -1067,23 +1378,36 @@
       lucide.createIcons();
     }
 
-    function updateKPI(props, utils, preps) {
+    function updateKPI(props) {
       const totalProps = props.length;
-      const occupiedCount = props.filter(p => p.status === 'Occupied').length;
+      const occupiedProps = props.filter(p => p.status === 'Occupied');
+      const occupiedCount = occupiedProps.length;
       const occRate = totalProps > 0 ? Math.round((occupiedCount / totalProps) * 100) : 0;
       document.getElementById('stat-total-props').innerText = totalProps;
       document.getElementById('stat-occupancy').innerText = `${occRate}% Occupied (${occupiedCount}/${totalProps} Units)`;
 
-      const monthlyTotal = props.filter(p => p.status === 'Occupied').reduce((sum, p) => sum + (p.monthlyRent || 0), 0);
-      document.getElementById('stat-monthly-rent').innerText = `RM ${monthlyTotal.toLocaleString()}`;
+      const monthlyGrossCashflow = occupiedProps.reduce((sum, p) => sum + ((p.monthlyRent || 0) - (p.monthlyLoan || 0)), 0);
+      const monthlyRentTotal = occupiedProps.reduce((sum, p) => sum + (p.monthlyRent || 0), 0);
+      document.getElementById('stat-monthly-rent').innerText = `RM ${monthlyGrossCashflow.toLocaleString()}`;
+      document.getElementById('stat-monthly-sub').innerText = `Gross Rent RM ${monthlyRentTotal.toLocaleString()} - Loans`;
 
-      const unpaidList = utils.filter(u => u.status === 'Unpaid');
-      const unpaidAmount = unpaidList.reduce((sum, u) => sum + (u.water + u.electricity), 0);
-      document.getElementById('stat-unpaid-bills').innerText = `RM ${unpaidAmount.toFixed(2)}`;
-      document.getElementById('stat-unpaid-count').innerText = `${unpaidList.length} bills pending payment`;
+      let totalComm = 0;
+      let totalShortfall = 0;
+      let totalAnnualNetProfit = 0;
 
-      const totalPrep = preps.reduce((sum, item) => sum + (item.units * item.costPerUnit), 0);
-      document.getElementById('stat-prep-expenses').innerText = `RM ${totalPrep.toLocaleString()}`;
+      occupiedProps.forEach(p => {
+        const t = getTenantByPropId(p.id);
+        if (t) {
+          const fin = calculateLeaseFinancials(t, p);
+          totalComm += fin.commissionPaid;
+          totalShortfall += fin.depositReserveShortfall;
+          totalAnnualNetProfit += fin.finalNetProfit;
+        }
+      });
+
+      document.getElementById('stat-agent-comm').innerText = `RM ${totalComm.toLocaleString()}`;
+      document.getElementById('stat-deposit-shortfall').innerText = `Reserve shortfall: RM ${totalShortfall.toLocaleString()}`;
+      document.getElementById('stat-net-profit').innerText = `RM ${totalAnnualNetProfit.toLocaleString()}`;
     }
 
     // Tab 1: Dashboard Property Cards
@@ -1096,8 +1420,8 @@
 
       container.innerHTML = props.map(p => {
         const tenant = getTenantByPropId(p.id);
-        const propUtils = utils.filter(u => u.propertyId === p.id);
-        const hasUnpaid = propUtils.some(u => u.status === 'Unpaid');
+        const agent = tenant && tenant.agentId ? getAgentById(tenant.agentId) : null;
+        const fin = tenant ? calculateLeaseFinancials(tenant, p) : null;
 
         return `
           <div class="border border-slate-200/90 rounded-2xl p-5 hover:border-slate-300 transition-all bg-white flex flex-col justify-between shadow-2xs">
@@ -1109,17 +1433,21 @@
                 <span class="text-xs font-bold text-slate-900">RM ${p.monthlyRent} / mo</span>
               </div>
               <h4 class="font-bold text-slate-900 text-sm line-clamp-1">${p.name}</h4>
-              <p class="text-xs text-slate-400 mt-0.5 line-clamp-2">${p.address}</p>
+              <p class="text-xs text-slate-400 mt-0.5 line-clamp-1">${p.address}</p>
 
-              <div class="mt-4 pt-3 border-t border-slate-100 space-y-2">
-                <div class="flex items-center justify-between text-xs">
+              <div class="mt-4 pt-3 border-t border-slate-100 space-y-2 text-xs">
+                <div class="flex items-center justify-between">
                   <span class="text-slate-400">Current Tenant:</span>
-                  <span class="font-medium text-slate-800">${tenant ? tenant.name : '<span class="text-slate-400 italic">No Tenant Assigned</span>'}</span>
+                  <span class="font-medium text-slate-800">${tenant ? tenant.name : '<span class="text-slate-400 italic">Vacant</span>'}</span>
                 </div>
-                <div class="flex items-center justify-between text-xs">
-                  <span class="text-slate-400">Utilities:</span>
-                  <span class="font-medium ${hasUnpaid ? 'text-amber-600 font-semibold' : 'text-emerald-600'}">
-                    ${hasUnpaid ? '⚠️ Pending Dues' : '✓ All Clear (Paid)'}
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-400">Closing Agent:</span>
+                  <span class="font-semibold text-indigo-600">${agent ? `${agent.name} (RM ${fin.commissionPaid.toLocaleString()})` : (tenant ? 'Direct Owner (RM 0)' : '-')}</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-400">Est. Annual Net Profit:</span>
+                  <span class="font-bold ${fin ? (fin.finalNetProfit >= 0 ? 'text-emerald-600' : 'text-rose-600') : 'text-slate-400'}">
+                    ${fin ? `RM ${fin.finalNetProfit.toLocaleString()} / yr` : '-'}
                   </span>
                 </div>
               </div>
@@ -1183,8 +1511,8 @@
 
       grid.innerHTML = props.map(p => {
         const tenant = getTenantByPropId(p.id);
-        const prepItems = db.preparationExpenses.filter(pe => pe.propertyId === p.id);
-        const prepTotal = prepItems.reduce((s, i) => s + (i.units * i.costPerUnit), 0);
+        const agent = tenant && tenant.agentId ? getAgentById(tenant.agentId) : null;
+        const fin = tenant ? calculateLeaseFinancials(tenant, p) : null;
 
         return `
           <div class="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-2xs flex flex-col justify-between">
@@ -1198,18 +1526,22 @@
               <h3 class="font-bold text-base text-slate-900 leading-snug">${p.name}</h3>
               <p class="text-xs text-slate-400 mt-1 leading-relaxed">${p.address}</p>
 
-              <div class="mt-5 p-3.5 bg-slate-50 rounded-xl space-y-2 border border-slate-100">
-                <div class="flex justify-between text-xs">
-                  <span class="text-slate-400">Monthly Rent:</span>
-                  <span class="font-bold text-slate-900">RM ${p.monthlyRent} / month</span>
+              <div class="mt-5 p-3.5 bg-slate-50 rounded-xl space-y-2 border border-slate-100 text-xs">
+                <div class="flex justify-between">
+                  <span class="text-slate-400">Rent / Loan:</span>
+                  <span class="font-bold text-slate-900">RM ${p.monthlyRent} / RM ${p.monthlyLoan || 0}</span>
                 </div>
-                <div class="flex justify-between text-xs">
+                <div class="flex justify-between">
                   <span class="text-slate-400">Tied Tenant:</span>
                   <span class="font-medium text-slate-800">${tenant ? tenant.name : '<span class="text-slate-400 italic">No Tenant</span>'}</span>
                 </div>
-                <div class="flex justify-between text-xs">
-                  <span class="text-slate-400">Capex Prepared:</span>
-                  <span class="font-semibold text-purple-700">RM ${prepTotal.toLocaleString()}</span>
+                <div class="flex justify-between">
+                  <span class="text-slate-400">Tied Agent:</span>
+                  <span class="font-semibold text-indigo-600">${agent ? agent.name : (tenant ? 'Direct Owner' : '-')}</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-400">Annual Net Profit:</span>
+                  <span class="font-bold ${fin ? 'text-emerald-700' : 'text-slate-400'}">${fin ? `RM ${fin.finalNetProfit.toLocaleString()}` : '-'}</span>
                 </div>
               </div>
             </div>
@@ -1228,7 +1560,7 @@
       }).join('');
     }
 
-    // Tab 4: Tenants View (Tied directly to Property)
+    // Tab 4: Tenants View (Tied directly to Property & Agent Commission)
     function renderTenantsView(props) {
       const tbody = document.getElementById('tenants-table-body');
       const propIds = props.map(p => p.id);
@@ -1241,6 +1573,9 @@
 
       tbody.innerHTML = filteredTenants.map(t => {
         const prop = getPropertyById(t.propertyId);
+        const agent = t.agentId ? getAgentById(t.agentId) : null;
+        const fin = calculateLeaseFinancials(t, prop);
+
         return `
           <tr class="hover:bg-slate-50 transition">
             <td class="px-5 py-3.5">
@@ -1249,28 +1584,114 @@
                 <a href="https://wa.me/6${t.phone.replace(/[^0-9]/g, '')}" target="_blank" class="text-emerald-600 hover:underline flex items-center font-medium">
                   <i data-lucide="message-circle" class="w-3 h-3 mr-1"></i>${t.phone}
                 </a>
-                ${t.ic ? `<span>• IC: ${t.ic}</span>` : ''}
+              </div>
+              <div class="text-[10px] text-slate-400 mt-0.5">${t.startDate} &rarr; ${t.endDate}</div>
+            </td>
+            <td class="px-5 py-3.5">
+              <div class="font-semibold text-slate-900">${prop ? prop.name : 'Unlinked'}</div>
+              <div class="text-[11px] text-indigo-600 font-medium mt-0.5">
+                Agent: ${agent ? `${agent.name} (${agent.ren})` : 'Direct Owner'}
               </div>
             </td>
-            <td class="px-5 py-3.5 font-medium text-slate-800">
-              <div class="font-semibold text-slate-900">${prop ? prop.name : '<span class="text-rose-500">Unlinked Unit</span>'}</div>
-              <span class="text-[11px] text-slate-400">${prop ? prop.type : ''}</span>
+            <td class="px-5 py-3.5">
+              <div class="text-slate-700">Initial In: <strong>RM ${fin.totalInitialCashIn.toLocaleString()}</strong></div>
+              <div class="text-[11px] text-rose-600 font-semibold">Agent Comm: -RM ${fin.commissionPaid.toLocaleString()}</div>
+              <div class="text-[11px] text-emerald-700 font-bold">Day 1 Handover: RM ${fin.netInitialHandover.toLocaleString()}</div>
             </td>
-            <td class="px-5 py-3.5 font-bold text-slate-900">
-              RM ${prop ? prop.monthlyRent : '-'}
+            <td class="px-5 py-3.5">
+              <div class="font-semibold text-slate-900">Refundable: RM ${fin.totalRefundableDeposit.toLocaleString()}</div>
+              ${fin.depositReserveShortfall > 0
+                ? `<span class="inline-block mt-1 px-2 py-0.5 bg-amber-50 text-amber-700 border border-amber-200 rounded text-[10px] font-semibold">⚠️ Reserve RM ${fin.depositReserveShortfall.toLocaleString()}</span>`
+                : `<span class="inline-block mt-1 px-2 py-0.5 bg-emerald-50 text-emerald-700 rounded text-[10px] font-semibold">✓ Fully Covered</span>`
+              }
             </td>
-            <td class="px-5 py-3.5 text-slate-700 font-semibold">
-              RM ${t.deposit ? t.deposit.toLocaleString() : '0'}
-            </td>
-            <td class="px-5 py-3.5 text-slate-600 text-[11px]">
-              <div>${t.startDate} to</div>
-              <div class="font-medium text-slate-800">${t.endDate}</div>
+            <td class="px-5 py-3.5">
+              <div class="font-bold text-sm ${fin.finalNetProfit >= 0 ? 'text-emerald-700' : 'text-rose-600'}">
+                RM ${fin.finalNetProfit.toLocaleString()} / yr
+              </div>
+              <div class="text-[10px] text-slate-400">Before owner cost: RM ${fin.netProfitBeforeOwnerCosts.toLocaleString()}</div>
             </td>
             <td class="px-5 py-3.5 text-center">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700">Active</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${t.isRenewal ? 'bg-blue-50 text-blue-700' : 'bg-emerald-50 text-emerald-700'}">
+                ${t.isRenewal ? 'Year 2+ Renewal' : 'Year 1 New'}
+              </span>
             </td>
             <td class="px-5 py-3.5 text-center">
-              <button onclick="deleteTenant('${t.id}')" class="p-1 text-rose-500 hover:bg-rose-50 rounded" title="Untie / Remove Tenant">
+              <div class="flex items-center justify-center space-x-1">
+                ${!t.isRenewal ? `
+                  <button onclick="renewTenantLease('${t.id}')" class="px-2 py-1 text-[10px] bg-blue-50 text-blue-700 hover:bg-blue-100 rounded font-semibold" title="Renew for Year 2 (RM0 Commission)">
+                    Renew Yr 2
+                  </button>
+                ` : ''}
+                <button onclick="deleteTenant('${t.id}')" class="p-1 text-rose-500 hover:bg-rose-50 rounded" title="Untie / Remove Tenant">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Tab 5: Agents & Commission View
+    function renderAgentsView() {
+      const tbody = document.getElementById('agents-table-body');
+      let totalCommAll = 0;
+      let totalShortfallAll = 0;
+
+      db.tenants.forEach(t => {
+        const prop = getPropertyById(t.propertyId);
+        const fin = calculateLeaseFinancials(t, prop);
+        totalCommAll += fin.commissionPaid;
+        totalShortfallAll += fin.depositReserveShortfall;
+      });
+
+      document.getElementById('agent-total-count').innerText = db.agents.length;
+      document.getElementById('agent-total-comm').innerText = `RM ${totalCommAll.toLocaleString()}`;
+      document.getElementById('agent-total-shortfall').innerText = `RM ${totalShortfallAll.toLocaleString()}`;
+
+      if (db.agents.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-slate-400">No agents registered yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = db.agents.map(a => {
+        const tiedTenants = db.tenants.filter(t => t.agentId === a.id);
+        const agentEarned = tiedTenants.reduce((sum, t) => {
+          const prop = getPropertyById(t.propertyId);
+          return sum + calculateLeaseFinancials(t, prop).commissionPaid;
+        }, 0);
+
+        const tenantBadges = tiedTenants.length > 0
+          ? tiedTenants.map(t => {
+              const p = getPropertyById(t.propertyId);
+              return `<div class="text-[11px] bg-slate-100 text-slate-800 px-2 py-1 rounded mb-1">
+                <strong>${t.name}</strong> &bull; ${p ? p.name : 'Unknown Unit'}
+              </div>`;
+            }).join('')
+          : `<span class="text-slate-400 italic text-[11px]">No tied tenants yet</span>`;
+
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="px-5 py-3.5">
+              <div class="font-bold text-slate-900">${a.name}</div>
+              <span class="text-[11px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">${a.ren || 'No REN'}</span>
+            </td>
+            <td class="px-5 py-3.5">
+              <div class="font-medium text-slate-800">${a.agency}</div>
+              <div class="text-[11px] text-slate-500">${a.phone}</div>
+            </td>
+            <td class="px-5 py-3.5 font-semibold text-slate-700">
+              RM ${a.defaultCommission.toLocaleString()}
+            </td>
+            <td class="px-5 py-3.5">
+              ${tenantBadges}
+            </td>
+            <td class="px-5 py-3.5 text-right font-bold text-indigo-700 text-sm">
+              RM ${agentEarned.toLocaleString()}
+            </td>
+            <td class="px-5 py-3.5 text-center">
+              <button onclick="deleteAgent('${a.id}')" class="p-1 text-rose-500 hover:bg-rose-50 rounded" title="Delete Agent">
                 <i data-lucide="trash-2" class="w-4 h-4"></i>
               </button>
             </td>
@@ -1279,7 +1700,7 @@
       }).join('');
     }
 
-    // Tab 5: Utilities View
+    // Tab 6: Utilities View
     function renderUtilitiesView(utils) {
       const tbody = document.getElementById('bills-table-body');
       if (utils.length === 0) {
@@ -1335,7 +1756,9 @@
       document.getElementById('prop-detail-name').innerText = prop.name;
       document.getElementById('prop-detail-address').innerText = prop.address;
       document.getElementById('prop-detail-type').innerText = prop.type;
-      document.getElementById('prop-detail-rent').innerText = `RM ${prop.monthlyRent} / month`;
+      document.getElementById('prop-detail-rent').innerText = `RM ${prop.monthlyRent.toLocaleString()} / mo`;
+      document.getElementById('prop-detail-loan').innerText = `RM ${(prop.monthlyLoan || 0).toLocaleString()} / mo`;
+      document.getElementById('prop-detail-ownercost').innerText = `RM ${(prop.ownerAnnualCosts || 0).toLocaleString()} / yr`;
 
       const badge = document.getElementById('prop-detail-badge');
       if (prop.status === 'Occupied') {
@@ -1350,28 +1773,62 @@
       const tenantAction = document.getElementById('prop-detail-tenant-action');
 
       if (tenant) {
+        const agent = tenant.agentId ? getAgentById(tenant.agentId) : null;
+        const fin = calculateLeaseFinancials(tenant, prop);
+
         tenantBox.innerHTML = `
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pb-4 border-b border-slate-100">
             <div>
-              <span class="text-xs text-slate-400 font-medium">Tenant Full Name</span>
+              <span class="text-xs text-slate-400 font-medium">Tenant Profile</span>
               <p class="font-bold text-slate-900 text-sm mt-0.5">${tenant.name}</p>
-              <p class="text-xs text-slate-500 mt-0.5">IC / Passport: ${tenant.ic || 'N/A'}</p>
+              <p class="text-xs text-slate-500 mt-0.5">${tenant.phone} &bull; ${tenant.startDate} to ${tenant.endDate}</p>
             </div>
             <div>
-              <span class="text-xs text-slate-400 font-medium">Direct Contact</span>
-              <p class="font-bold text-slate-900 text-sm mt-0.5">${tenant.phone}</p>
-              <a href="https://wa.me/6${tenant.phone.replace(/[^0-9]/g, '')}" target="_blank" class="inline-flex items-center text-xs text-emerald-600 font-semibold mt-1 hover:underline">
-                <i data-lucide="message-circle" class="w-3.5 h-3.5 mr-1"></i> WhatsApp Tenant
-              </a>
+              <span class="text-xs text-slate-400 font-medium">Tied Real Estate Agent</span>
+              <p class="font-bold text-indigo-700 text-sm mt-0.5">${agent ? `${agent.name} (${agent.ren})` : 'Direct Owner (No Agent)'}</p>
+              <p class="text-xs text-slate-500 mt-0.5">${agent ? agent.agency : '0% Agent Commission'}</p>
             </div>
             <div>
-              <span class="text-xs text-slate-400 font-medium">Security Deposit & Lease</span>
-              <p class="font-bold text-slate-900 text-sm mt-0.5">Deposit: RM ${tenant.deposit.toLocaleString()}</p>
-              <p class="text-xs text-slate-500 mt-0.5">${tenant.startDate} &rarr; ${tenant.endDate}</p>
+              <span class="text-xs text-slate-400 font-medium">Deposit Structure (2 + 1 + 0.5)</span>
+              <p class="font-bold text-slate-900 text-sm mt-0.5">Refundable: RM ${fin.totalRefundableDeposit.toLocaleString()}</p>
+              <p class="text-xs text-slate-500 mt-0.5">Sec: RM ${fin.securityDeposit.toLocaleString()} + Util: RM ${fin.utilityDeposit.toLocaleString()}</p>
+            </div>
+          </div>
+
+          <!-- Tied Financial Ledger Table -->
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+            <div>
+              <span class="text-slate-400 block">Initial Cash In (Day 1)</span>
+              <span class="font-bold text-slate-900 text-sm">RM ${fin.totalInitialCashIn.toLocaleString()}</span>
+              <span class="text-[10px] text-slate-500 block">Adv + Sec + Util</span>
+            </div>
+            <div>
+              <span class="text-slate-400 block">Agent Commission Paid</span>
+              <span class="font-bold text-rose-600 text-sm">- RM ${fin.commissionPaid.toLocaleString()}</span>
+              <span class="text-[10px] text-slate-500 block">Net Handover: RM ${fin.netInitialHandover.toLocaleString()}</span>
+            </div>
+            <div>
+              <span class="text-slate-400 block">Deposit Reserve Shortfall</span>
+              <span class="font-bold ${fin.depositReserveShortfall > 0 ? 'text-amber-600' : 'text-emerald-600'} text-sm">
+                RM ${fin.depositReserveShortfall.toLocaleString()}
+              </span>
+              <span class="text-[10px] text-slate-500 block">Save from monthly rent</span>
+            </div>
+            <div>
+              <span class="text-slate-400 block">Annual Net Profit (${fin.months}m)</span>
+              <span class="font-bold ${fin.finalNetProfit >= 0 ? 'text-emerald-700' : 'text-rose-600'} text-sm">
+                RM ${fin.finalNetProfit.toLocaleString()}
+              </span>
+              <span class="text-[10px] text-slate-500 block">Gross Cashflow: RM ${fin.grossAnnualCashFlow.toLocaleString()}</span>
             </div>
           </div>
         `;
         tenantAction.innerHTML = `
+          ${!tenant.isRenewal ? `
+            <button onclick="renewTenantLease('${tenant.id}'); openPropertyDetailModal('${propId}');" class="text-xs text-blue-600 hover:text-blue-700 font-semibold border border-blue-200 px-3 py-1 rounded-lg hover:bg-blue-50 transition">
+              Renew Year 2 (RM0 Comm)
+            </button>
+          ` : ''}
           <button onclick="unassignTenant('${tenant.id}')" class="text-xs text-rose-600 hover:text-rose-700 font-medium border border-rose-200 px-3 py-1 rounded-lg hover:bg-rose-50 transition">
             Untie Tenant
           </button>
@@ -1380,8 +1837,8 @@
         tenantBox.innerHTML = `
           <div class="text-center py-6 bg-slate-50 rounded-xl border border-dashed border-slate-200">
             <p class="text-xs text-slate-500">This property unit is currently vacant with no active tenant.</p>
-            <button onclick="closeModal('modal-property-detail'); openModal('modal-add-tenant'); document.getElementById('tenant-prop-select').value='${prop.id}';" class="mt-3 px-3.5 py-1.5 bg-slate-900 text-white rounded-lg text-xs font-semibold hover:bg-slate-800 transition">
-              + Assign Tenant to this Unit
+            <button onclick="closeModal('modal-property-detail'); openModal('modal-add-tenant'); document.getElementById('tenant-prop-select').value='${prop.id}'; updateTenantFormPreview();" class="mt-3 px-3.5 py-1.5 bg-slate-900 text-white rounded-lg text-xs font-semibold hover:bg-slate-800 transition">
+              + Assign Tenant & Agent to this Unit
             </button>
           </div>
         `;
@@ -1445,6 +1902,8 @@
         name: document.getElementById('prop-name').value,
         type: document.getElementById('prop-type').value,
         monthlyRent: parseFloat(document.getElementById('prop-rent').value) || 0,
+        monthlyLoan: parseFloat(document.getElementById('prop-loan').value) || 0,
+        ownerAnnualCosts: parseFloat(document.getElementById('prop-ownercost').value) || 0,
         address: document.getElementById('prop-address').value,
         status: 'Vacant'
       };
@@ -1453,20 +1912,51 @@
       saveDB();
       closeModal('modal-add-property');
       document.getElementById('form-add-property').reset();
-      populatePropertyDropdowns();
+      populateDropdowns();
+      renderCurrentTab();
+    }
+
+    function handleCreateAgent(e) {
+      e.preventDefault();
+      const newAgent = {
+        id: 'agt-' + Date.now(),
+        name: document.getElementById('agent-name').value,
+        ren: document.getElementById('agent-ren').value,
+        agency: document.getElementById('agent-agency').value,
+        phone: document.getElementById('agent-phone').value,
+        defaultCommission: parseFloat(document.getElementById('agent-default-comm').value) || 0
+      };
+
+      db.agents.push(newAgent);
+      saveDB();
+      closeModal('modal-add-agent');
+      document.getElementById('form-add-agent').reset();
+      populateDropdowns();
       renderCurrentTab();
     }
 
     function handleCreateTenant(e) {
       e.preventDefault();
       const propId = document.getElementById('tenant-prop-select').value;
+      const agentId = document.getElementById('tenant-agent-select').value;
+      
+      // Remove existing active tenant on same property if replacing
+      db.tenants = db.tenants.filter(t => t.propertyId !== propId);
+
       const newTenant = {
         id: 'ten-' + Date.now(),
         propertyId: propId,
+        agentId: agentId || null,
         name: document.getElementById('tenant-name').value,
         phone: document.getElementById('tenant-phone').value,
         ic: document.getElementById('tenant-ic').value,
-        deposit: parseFloat(document.getElementById('tenant-deposit').value) || 0,
+        leaseMonths: parseInt(document.getElementById('tenant-months').value) || 12,
+        isRenewal: document.getElementById('tenant-is-renewal').checked,
+        advanceMonths: parseFloat(document.getElementById('tenant-adv-months').value) || 1,
+        securityMonths: parseFloat(document.getElementById('tenant-sec-months').value) || 2,
+        utilityMonths: parseFloat(document.getElementById('tenant-util-months').value) || 0.5,
+        agentCommission: parseFloat(document.getElementById('tenant-agent-comm').value) || 0,
+        deductFromFirstPayment: document.getElementById('tenant-deduct-first').checked,
         startDate: document.getElementById('tenant-start').value,
         endDate: document.getElementById('tenant-end').value,
         status: 'Active'
@@ -1479,7 +1969,18 @@
       saveDB();
       closeModal('modal-add-tenant');
       document.getElementById('form-add-tenant').reset();
+      populateDropdowns();
       renderCurrentTab();
+    }
+
+    function renewTenantLease(tenantId) {
+      const tenant = db.tenants.find(t => t.id === tenantId);
+      if (tenant) {
+        tenant.isRenewal = true;
+        tenant.agentCommission = 0;
+        saveDB();
+        renderCurrentTab();
+      }
     }
 
     function handleCreateBill(e) {
@@ -1537,6 +2038,7 @@
         db.tenants = db.tenants.filter(t => t.id !== tenantId);
         saveDB();
         closeModal('modal-property-detail');
+        populateDropdowns();
         renderCurrentTab();
       }
     }
@@ -1547,7 +2049,7 @@
       db.utilities = db.utilities.filter(u => u.propertyId !== id);
       db.preparationExpenses = db.preparationExpenses.filter(pe => pe.propertyId !== id);
       saveDB();
-      populatePropertyDropdowns();
+      populateDropdowns();
       renderCurrentTab();
     }
 
@@ -1559,6 +2061,17 @@
       }
       db.tenants = db.tenants.filter(t => t.id !== id);
       saveDB();
+      populateDropdowns();
+      renderCurrentTab();
+    }
+
+    function deleteAgent(id) {
+      db.agents = db.agents.filter(a => a.id !== id);
+      db.tenants.forEach(t => {
+        if (t.agentId === id) t.agentId = null;
+      });
+      saveDB();
+      populateDropdowns();
       renderCurrentTab();
     }
 
@@ -1576,7 +2089,7 @@
 
     // ================= INITIALIZATION =================
     function initApp() {
-      populatePropertyDropdowns();
+      populateDropdowns();
       switchTab('dashboard');
       calcPrepTotal();
       lucide.createIcons();
